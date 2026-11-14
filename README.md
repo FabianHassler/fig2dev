@@ -63,7 +63,7 @@ Tests that compare with the C program or its test data skip when these are missi
 
 - `FIG2DEV_SOURCES=/path/to/dir` must contain `fig2dev-3.2.9a/` (the unpacked source from <https://sourceforge.net/projects/mcj/files/>) and, for the sample-figure tests, `xfig-3.2.9a/`. The default is `old/` in the repository root (gitignored).
 - fig2dev's own suite, which needs those sources: `FIG2DEV_SOURCES=... cargo test -p fig2dev-rs --test fig2dev_suite -- --ignored --nocapture` (report in `target/fig2dev-suite.txt`).
-- Tests that call a reference fig2dev look for `/opt/homebrew/bin/fig2dev` and skip without it.
+- Tests that call a reference fig2dev look for C fig2dev 3.2.9a at `/opt/homebrew/Cellar/fig2dev/3.2.9a/bin/fig2dev` (Homebrew's Cellar; `/opt/homebrew/bin/fig2dev` may be this port) and skip without it.
 
 ## Licence
 
