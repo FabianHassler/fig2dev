@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Arrowheads in the scene outputs (PostScript, EPS, PDF, the bitmaps, and RustFig's canvas) cut the line as xfig and fig2dev 3.2.9a do: the line is clipped by the head's clip area (xfig's `clip_arrows`: the head's front and a box around the line beyond its back, from xfig's arrow table; none at a reverse triangle) instead of being shortened. A line thicker than its head no longer runs on under the head or stops short of it, and arcs and splines no longer keep their flattened points up to the tip. New field `Prim::Path::exclude` (the regions where a path is not drawn), written as `eoclip` (PostScript), `W*` (PDF), `clipPath` (SVG) and a mask (raster); new `ArrowShape::clip` and `scene::exclusion_paths`. Exact curves stay exact where an arrowhead used to flatten them.
+- Spline arrowheads point along the curve's end tangent (the last drawn segment), as genps.c and xfig do, not along the chord of the head's length.
+- The C-exact drivers (svg, mp, pict2e, asy and the TeX drivers) are unchanged.
+
 ## 0.9.18 — 2026-11-13
 
 - `docs/differences.md`, linked from the README (it replaces the README's list "Against fig2dev 3.2.9a"): the languages beyond C (`asy`, with its options and `-S guide|hobby|exact`), `sld`, what the program does on purpose (drawing order of depth ties, leading blanks of texts, PDF written natively, bitmaps by tiny-skia, PDF pictures kept as vectors, EPS pictures through an optional `gs`), what is not ported, and the library API beyond the program (`Ctx::user_bounds`, the typesetter, `gendev::latex_preamble`, `keep_splines`). The test `differences_doc` derives the options beyond C from the drivers and the options table and fails when one is missing from the page. fig2dev's own suite: 88 pass, 0 fail, 1 skipped.
