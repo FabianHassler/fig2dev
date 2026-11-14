@@ -122,7 +122,8 @@ drivers as fig2dev/dev/...); app-defaults/Fig is xfig's resource file.
 - crates/fig2dev/src/util/tkpattern.rs: fig2dev/dev/tkpattern.c
 - crates/figbase/src/color/mod.rs: xfig src/u_colors.c; fig2dev/colors.c
 - crates/figbase/src/color/xcolors.rs: fig2dev/colors.c
-- crates/figbase/src/geom/arrow.rs: fig2dev/bound.c, fig2dev/dev/genps.c
+- crates/figbase/src/geom/arrow.rs: fig2dev/bound.c, fig2dev/dev/genps.c, xfig src/u_draw.c
+- crates/figbase/src/geom/xspline.rs: fig2dev/trans_spline.c
 - crates/figbase/src/geom/mod.rs: fig2dev/dev/genps.c, fig2dev/dev/gensvg.c
 - crates/figbase/src/style.rs: fig2dev/dev/genps.c
 - crates/figbase/src/text/fonts.rs: xfig src/u_fonts.c; fig2dev/dev/psfonts.c

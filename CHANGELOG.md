@@ -5,6 +5,7 @@
 - Arrowheads in the scene outputs (PostScript, EPS, PDF, the bitmaps, and RustFig's canvas) cut the line as xfig and fig2dev 3.2.9a do: the line is clipped by the head's clip area (xfig's `clip_arrows`: the head's front and a box around the line beyond its back, from xfig's arrow table; none at a reverse triangle) instead of being shortened. A line thicker than its head no longer runs on under the head or stops short of it, and arcs and splines no longer keep their flattened points up to the tip. New field `Prim::Path::exclude` (the regions where a path is not drawn), written as `eoclip` (PostScript), `W*` (PDF), `clipPath` (SVG) and a mask (raster); new `ArrowShape::clip` and `scene::exclusion_paths`. Exact curves stay exact where an arrowhead used to flatten them.
 - Spline arrowheads point along the curve's end tangent (the last drawn segment), as genps.c and xfig do, not along the chord of the head's length.
 - The C-exact drivers (svg, mp, pict2e, asy and the TeX drivers) are unchanged.
+- One table of arrowhead shapes (`figbase::geom::ARROW_SHAPES`, C's `arrow_shapes[]` with xfig's clip points as a column), read by `bound::calc_arrow`, the tikz and pict2e drivers and the scene; one X-spline blending (`figbase::geom::xspline_weights`, `xspline_s1`, `xspline_s2`, C-exact with clang's fused operations) for the C-exact conversion and the display flattening; one `arc_tangent` (`bound`); one copy of gensvg.c's and gentk.c's color table (`gendev::RGB_COLORS`). Output unchanged.
 
 ## 0.9.18 — 2026-11-13
 
