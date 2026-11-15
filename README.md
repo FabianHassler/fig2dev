@@ -47,7 +47,7 @@ Either way the program is installed as `fig2dev` in `~/.cargo/bin` (on Windows `
 
 Every fig2dev language is ported: PostScript, EPS, PDF, SVG, PNG, GIF, JPEG, TIFF, PPM, PCX, XBM, XPM, LaTeX picture, epic, eepic, eepicemu, PiCTeX, TeXtyl, tpic, pic, pstex, pdftex (and their text halves pstex_t, pdftex_t), pict2e, TikZ, PSTricks, LaTeX box, CGM, HPGL, DXF, MetaPost, METAFONT, ge, image map, Gerber, shape, EMF, Tk, Perl-Tk and AutoCAD slides (`sld`); beyond C's list, Asymptote (`asy`). Input encodings (`-E`) include UTF-8, ISO-8859-N, KOI8, CP125x, Mac and CJK, through `encoding_rs`.
 
-How this program differs from fig2dev 3.2.9a (C), what it adds, what it does on purpose and what is not ported: [docs/differences.md](docs/differences.md). fig2dev's own test suite passes: 88 pass, 0 fail, 1 skipped.
+How this program differs from fig2dev 3.2.9a (C), what it adds, what it does on purpose and what is not ported: [docs/differences.md](docs/differences.md). fig2dev's own test suite passes: 89 pass, 0 fail, 0 skipped.
 
 ## Building and testing
 

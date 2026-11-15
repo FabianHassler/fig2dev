@@ -284,6 +284,12 @@ fn test2_file(cmd: &str) -> Option<String> {
     Some(file.replace("$srcdir", &tests_dir().to_string_lossy()))
 }
 
+/// tests/test1.c: C opens `$I18N_DATADIR/japanese.ps`; the port's prologue is built in, and
+/// `-j` in a Japanese EUC locale must get it.
+fn test1() -> bool {
+    fig2dev::scene::composite::for_locale("ja_JP.eucJP", true).is_some_and(|c| !c.prolog.trim().is_empty())
+}
+
 /// tests/test2.c: does `read_pdf` find the bounding box of the PDF? C's
 /// success test is `read_pdf(...) == 1 && width != 10 && height != 10`.
 fn test2(file: &str) -> bool {
@@ -311,7 +317,8 @@ fn run_case(case: &Case, bin_dir: &Path, work: &Path) -> Outcome {
             .env("GSEXE", "gs")
             .env("WITH_PNG_TRUE", "")
             .env("LC_ALL", "C")
-            .env("INSTALLCHECK", "no")
+            // The port needs no install step: its i18n files are built in (test1, below).
+            .env("INSTALLCHECK", "yes")
             .output()
             .unwrap()
     };
@@ -339,6 +346,14 @@ fn run_case(case: &Case, bin_dir: &Path, work: &Path) -> Outcome {
             } => {
                 if let Some(l) = languages(cmd).into_iter().find(|l| !ported(l)) {
                     return Outcome::NotPorted(l);
+                }
+                if cmd.contains("/test1") {
+                    // tests/test1.c, ported: C checks that the installed `japanese.ps` opens;
+                    // the port has it built in, so `-j` must find it for a Japanese locale.
+                    if test1() {
+                        continue;
+                    }
+                    return Outcome::Fail("no built-in japanese.ps prologue for a Japanese locale".into());
                 }
                 if let Some(file) = test2_file(cmd) {
                     // tests/test2.c, ported: no C helper is built.

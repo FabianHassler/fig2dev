@@ -8,6 +8,9 @@
 - epic, eepic and PiCTeX: a circle that carries an angle (xfig's libraries have many) is drawn as a circle again, as C does; only turned ellipses become polygons.
 - Spline arrowheads point along the curve's end tangent (the last drawn segment), as genps.c and xfig do, not along the chord of the head's length.
 - The C-exact drivers (svg, mp, pict2e, asy and the TeX drivers) are unchanged.
+- fig2dev's own test suite: 89 pass, 0 fail, 0 skipped. The install check (`japanese.ps must exist`) runs too: `tests/test1.c` is ported as a check that `-j` finds the built-in prologue (the program installs no i18n files).
+- The paper sizes (`paperdef[]`) are figbase's `paper::PAPERDEF`, re-exported as `gendev::PAPERDEF`, so programs built on figbase (RustFig) use the same table.
+- `scene::sld::ACAD_COLORS` is public (AutoCAD's 256 colors), for readers of slides.
 - One table of arrowhead shapes (`figbase::geom::ARROW_SHAPES`, C's `arrow_shapes[]` with xfig's clip points as a column), read by `bound::calc_arrow`, the tikz and pict2e drivers and the scene; one X-spline blending (`figbase::geom::xspline_weights`, `xspline_s1`, `xspline_s2`, C-exact with clang's fused operations) for the C-exact conversion and the display flattening; one `arc_tangent` (`bound`); one copy of gensvg.c's and gentk.c's color table (`gendev::RGB_COLORS`). Output unchanged.
 
 ## 0.9.18 — 2026-11-13

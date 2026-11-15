@@ -6,7 +6,7 @@ Contents: [How close](#how-close) · [Languages beyond C](#languages-beyond-c) �
 
 ## How close
 
-- fig2dev's own test suite (`make check` of 3.2.9a, run with `FIG2DEV_SOURCES=... cargo test -p fig2dev-rs --test fig2dev_suite -- --ignored --nocapture`, see the README): 88 pass, 0 fail, 1 skipped (`input.at`'s test of `japanese.ps`, which the suite itself skips unless the installed copy is checked).
+- fig2dev's own test suite (`make check` of 3.2.9a, run with `FIG2DEV_SOURCES=... cargo test -p fig2dev-rs --test fig2dev_suite -- --ignored --nocapture`, see the README): 89 pass, 0 fail, 0 skipped (the install check `input.at` › `japanese.ps must exist` checks the built-in prologue: the program needs no installed i18n files).
 - TeX family, plotters, EMF, Tk, pic, map: byte-identical to fig2dev on the test figures and on nearly all of xfig's roughly 2,550 sample figures. The rest differ in Latin-1 text bytes.
 - EPS, PDF, SVG and bitmaps: the same geometry as fig2dev. C writes PostScript and has ghostscript turn it into PDF and bitmaps; this program writes PDF itself and rasterizes with tiny-skia, so PNG, GIF, JPEG and the other bitmaps differ from ghostscript's pixels at the edges (antialiasing, font hinting). They are compared visually, not byte for byte.
 
