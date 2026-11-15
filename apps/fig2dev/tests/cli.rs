@@ -457,7 +457,15 @@ fn bad_background_colour_warns() {
     }
     let plain = fig2dev(&["-L", "eps"], FIG);
     let bad = fig2dev(&["-L", "eps", "-g", "#30g"], FIG);
-    assert_eq!(plain.stdout, bad.stdout);
+    // The two runs may be a second apart: the creation date is left out.
+    let undated = |b: &[u8]| -> Vec<String> {
+        String::from_utf8_lossy(b)
+            .lines()
+            .filter(|l| !l.starts_with("%%CreationDate"))
+            .map(str::to_string)
+            .collect()
+    };
+    assert_eq!(undated(&plain.stdout), undated(&bad.stdout));
 }
 
 /// The language guessed from the output suffix reaches the driver as -L
