@@ -12,6 +12,9 @@
 - The paper sizes (`paperdef[]`) are figbase's `paper::PAPERDEF`, re-exported as `gendev::PAPERDEF`, so programs built on figbase (RustFig) use the same table.
 - `scene::sld::ACAD_COLORS` is public (AutoCAD's 256 colors), for readers of slides.
 - One table of arrowhead shapes (`figbase::geom::ARROW_SHAPES`, C's `arrow_shapes[]` with xfig's clip points as a column), read by `bound::calc_arrow`, the tikz and pict2e drivers and the scene; one X-spline blending (`figbase::geom::xspline_weights`, `xspline_s1`, `xspline_s2`, C-exact with clang's fused operations) for the C-exact conversion and the display flattening; one `arc_tangent` (`bound`); one copy of gensvg.c's and gentk.c's color table (`gendev::RGB_COLORS`). Output unchanged.
+- PostScript and EPS: a text's "-" prints as a hyphen. The re-encoded fonts took ISOLatin1Encoding as it is, which has `/minus` at 45 (wider), so every hyphen came out as a minus sign and the rest of the line shifted; C writes the standard encoding (or its UTF-8 table, both `/hyphen`).
+- PostScript (`-L ps`): fill patterns are anchored at the page's origin, as C's prolog makes them; they were anchored at the drawing's corner, so the hatching lay out of phase with C's wherever the drawing is moved on the page.
+- figbase: `codec` (base64, CRC-32, Adler-32), `geom::flatten_cubic`, `geom::dist_to_segment` and the list of installed faces (`text::local_faces`, `LocalFace`, `LocalFont::measure`) moved here from copies in fig2dev and RustFig. `util::readpics::load_picture_bytes` reads a picture held in memory as `load_picture` reads a file.
 
 ## 0.9.18 — 2026-11-13
 
