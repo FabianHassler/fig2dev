@@ -18,6 +18,7 @@
 - PostScript and EPS: a text's "-" prints as a hyphen. The re-encoded fonts took ISOLatin1Encoding as it is, which has `/minus` at 45 (wider), so every hyphen came out as a minus sign and the rest of the line shifted; C writes the standard encoding (or its UTF-8 table, both `/hyphen`).
 - Arc arrowheads in the scene outputs point along the chord of the head's length plus its outline's reach beyond the line's end, as `compute_arcarrow_angle` measures it; heads with a thick outline were turned too far.
 - PostScript (`-L ps`): fill patterns are anchored at the page's origin, as C's prolog makes them; they were anchored at the drawing's corner, so the hatching lay out of phase with C's wherever the drawing is moved on the page.
+- CGM: shades and tints of user colors are right in figures whose user colors are not numbered 32, 33, … (C bug: the reader renumbers them, and gencgm.c's `getrgb` looked the new number up among the file's numbers, writing uninitialized RGB).
 - figbase: `codec` (base64, CRC-32, Adler-32), `geom::flatten_cubic`, `geom::dist_to_segment` and the list of installed faces (`text::local_faces`, `LocalFace`, `LocalFont::measure`) moved here from copies in fig2dev and RustFig. `util::readpics::load_picture_bytes` reads a picture held in memory as `load_picture` reads a file.
 
 ## 0.9.18 — 2026-11-13
@@ -112,7 +113,7 @@
   - MetaPost: the forward arrowhead of an approximated spline sits on the last point (C put it on the last point but one).
   - Gerber: `%SF…*%` and circular apertures `%ADD…C,…*%` end in `*%` (C wrote `%` and `%*`); the `D02` that ends a filled polygon or an arc ends its block (C left it on the next block's line), and no empty block is written before a flash.
   - `-h -L mf`: `-Y ymax` (C's help says `-Y xmax`).
-  - SVG: shades and tints of a colour with red in it (fill 1-19, 21-39) had a wrong colour (C's blue mask let the red byte in: a half shade of red was `#7f807f`, now `#7f0000`).
+  - SVG: shades and tints of a colour with red in it (fill 1-19, 21-39): a half shade of red is `#7f0000`. (Corrected 2026-11-17: this was listed as a C bug, but C's `gensvg.c` writes `#7f0000` too; its mask `~0xFFFF00` keeps only the blue byte.)
   - Tk: `-g` puts `-bg` inside `[canvas …]` (C wrote it after the `]`, a Tcl error) with 8-bit channels (C divided the 16-bit ones by 255: white was `#101101101`).
   - PSTricks: user colours are divided by 255 (C: 256, so 255 never reached 1).
   - DXF: rounded boxes span their corners (C compared the flipped y with the raw y); ellipses take the longer radius as the major axis (ratio at most 1, as DXF requires) and are turned by their angle (C ignored it); the picture warning says DXF (C: "IBMGL").
