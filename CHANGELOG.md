@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.9.19 — 2026-11-26
 
 - Speed against C fig2dev 3.2.9a on 300 of xfig's sample figures (150 random, the 150 largest; one process per figure, Apple M4): PDF 1.4 s against 13.0 s in total (median 3.7 against 38.7 ms per figure), PNG 4.5 s against 20.2 s (7.0 against 66.9 ms), SVG 1.1 s against 1.0 s (both about 2.3 ms, nearly all of it process start). New perf budget `tests/perf_budget.rs` (PDF, PNG and SVG of 20,000 objects; ignored by default, a CI job runs it optimized).
 - "Ported from" comments where code came from C since 0.9.18: `scene::picture_corners` (genps.c), the arc arrowhead's reach (bound.c's `compute_arcarrow_angle`), the hyphen in the PostScript encoding (psprolog.h).
