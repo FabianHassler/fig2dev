@@ -28,7 +28,7 @@ cargo install --locked fig2dev-rs
 Straight from GitHub, a given release:
 
 ```
-cargo install --locked --git https://github.com/FabianHassler/fig2dev --tag v0.9.3 fig2dev-rs
+cargo install --locked --git https://github.com/FabianHassler/fig2dev --tag v0.9.19 fig2dev-rs
 ```
 
 As a library: `fig2dev-rs-lib = "0.9"` (used as `fig2dev::…`; and `figbase = "0.9"` for the shared geometry, fonts and colours) in your `Cargo.toml`.
@@ -47,7 +47,7 @@ Either way the program is installed as `fig2dev` in `~/.cargo/bin` (on Windows `
 
 Every fig2dev language is ported: PostScript, EPS, PDF, SVG, PNG, GIF, JPEG, TIFF, PPM, PCX, XBM, XPM, LaTeX picture, epic, eepic, eepicemu, PiCTeX, TeXtyl, tpic, pic, pstex, pdftex (and their text halves pstex_t, pdftex_t), pict2e, TikZ, PSTricks, LaTeX box, CGM, HPGL, DXF, MetaPost, METAFONT, ge, image map, Gerber, shape, EMF, Tk, Perl-Tk and AutoCAD slides (`sld`); beyond C's list, Asymptote (`asy`). Input encodings (`-E`) include UTF-8, ISO-8859-N, KOI8, CP125x, Mac and CJK, through `encoding_rs`.
 
-How this program differs from fig2dev 3.2.9a (C), what it adds, what it does on purpose and what is not ported: [docs/differences.md](docs/differences.md). fig2dev's own test suite passes: 89 pass, 0 fail, 0 skipped.
+How this program differs from fig2dev 3.2.9a (C), what it adds, what it does on purpose and what is not ported: [docs/differences.md](docs/differences.md). fig2dev's own test suite passes: 89 pass, 0 fail, 0 skipped. On xfig's sample figures it is about 9 times faster than C fig2dev for PDF and 4 times for PNG (C goes through ghostscript), and as fast for SVG.
 
 ## Building and testing
 
@@ -56,6 +56,8 @@ cargo build --release          # target/release/fig2dev
 cargo test --workspace
 cargo xtask licences
 ```
+
+The fuzz tests (`crates/fig2dev/tests/fuzz.rs`) run longer with `FIG2DEV_FUZZ_SCALE=20` (and another seed with `FIG2DEV_FUZZ_SEED`). The perf budget needs an optimized build: `cargo test --release -p fig2dev-rs-lib --test perf_budget -- --ignored --nocapture`.
 
 Text uses installed fonts (URW/Nimbus, macOS and Windows system faces, TeX Gyre from a TeX installation, found with `fontdb`) and falls back to Ubuntu Light and Hack from the `epaint_default_fonts` crate. `FIG2DEV_BUILTIN_FONTS=1` (or `figbase::text::set_builtin_fonts(true)`) forces the built-in fonts, which tests and reference comparisons use; `figbase::text::add_font_dirs` adds font folders. No font files belong in this repository.
 

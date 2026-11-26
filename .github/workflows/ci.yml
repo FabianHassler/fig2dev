@@ -35,3 +35,10 @@ jobs:
           # arithmetic overflow panics as in a debug build
           CARGO_PROFILE_RELEASE_OVERFLOW_CHECKS: true
           CARGO_PROFILE_RELEASE_DEBUG_ASSERTIONS: true
+  perf:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo test --release -p fig2dev-rs-lib --test perf_budget -- --ignored --nocapture
