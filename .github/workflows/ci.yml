@@ -23,3 +23,15 @@ jobs:
       - run: cargo test --workspace
       - run: cargo xtask licences
       - run: cargo check -p fig2dev-rs-lib --target wasm32-unknown-unknown
+  fuzz:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo test --release -p fig2dev-rs-lib --test fuzz
+        env:
+          FIG2DEV_FUZZ_SCALE: 20
+          # arithmetic overflow panics as in a debug build
+          CARGO_PROFILE_RELEASE_OVERFLOW_CHECKS: true
+          CARGO_PROFILE_RELEASE_DEBUG_ASSERTIONS: true
