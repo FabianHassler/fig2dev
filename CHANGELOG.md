@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- PDF: the page's content stream, the ToUnicode CMaps and the Type 3 glyph procedures are Flate-compressed (fonts and images already were); a stream stays plain when compressing would not make it smaller. A figure with much drawing shrinks by about 40% (196 kB to 114 kB for one with 107 kB of drawing operators).
 - Comment lines: every line is kept. C keeps the first 100 of an object (`MAXCOMMENTS`, a fixed array) and drops the rest without a message; the drivers that copy comments into their output (PostScript, SVG, the TeX family) now write them all. A guard of 1,000,000 lines per object stays against hostile files.
 
 ## 0.9.19 — 2026-11-26
