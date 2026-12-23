@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- EPS, PostScript and SVG: the glyphs of typeset (LaTeX) texts are defined once per file and drawn by reference (FX6): a procedure `/RFg<n>` in the prolog, an SVG `<path id="rfglyph<n>">` in one `<defs>` drawn by `<use>`. Each glyph was written out in full every time it appeared, about 6 KB of EPS and 5 KB of SVG per text: 100 integrals give 109 KB of EPS instead of 645 KB, 131 KB of SVG instead of 498 KB, drawn the same (identical pixels at 300 dpi, ghostscript and rsvg). Glyphs are keyed by their outline, so the same glyph from separate TeX runs is shared; a page drawn as an image after all leaves no definitions; the table stops at 100,000 glyphs or 64 MiB (further glyphs are drawn in place). New `GlyphDefs`, `PdfPicture::to_eps_shared` and `to_svg_shared`; `scene::svg::pdf_picture` takes the table.
+
 ## 0.9.21 — 2026-12-23
 
 - PDF: content streams, CMaps and glyph procedures are compressed at zlib level 1 instead of 6: 0.9.20 made the perf budget's PDF of 20,000 objects 5.6 times slower (43 to 241 ms on an Apple M4); now 75 ms, for 3.4 MB against 2.6 MB at level 6 (10.6 MB uncompressed).
