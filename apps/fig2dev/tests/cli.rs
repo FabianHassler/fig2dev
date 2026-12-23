@@ -329,16 +329,23 @@ fn general_option_values_as_fig2dev() {
     let z = |arg: &str| fig2dev(&["-L", "eps", "-Z", arg], FIG);
     assert_eq!(bbox(&z("2in")), bbox(&z("2")));
     assert_eq!(bbox(&z("2w")), "%%BoundingBox: 0 0 144 74");
-    // No number: strtod gives 0 without an error, so -Z still counts.
+    // No number (or 0 or less): strtod gives 0, which divides by zero in the
+    // drivers; the message is as for overflow, and -Z is dropped.
     let o = z("x");
     assert!(o.status.success(), "{}", err(&o));
-    assert_eq!(err(&o), "");
+    assert_eq!(err(&o), "Unable to parse dimension specification (-Z x)");
     let o = fig2dev(&["-L", "eps", "-Z", "x", "-m", "2"], FIG);
-    assert_eq!(o.status.code(), Some(1));
-    assert_eq!(
-        err(&o),
-        "Must specify only one of -m (magnification) and -Z (max dimension).\n"
-    );
+    assert!(o.status.success(), "{}", err(&o));
+    assert_eq!(bbox(&o), "%%BoundingBox: 0 0 147 75");
+    // -m 0, negative, NaN or infinite: refused, the figure keeps its size.
+    for bad in ["0", "-1", "nan", "inf", "1e999"] {
+        let o = fig2dev(&["-L", "eps", "-m", bad], FIG);
+        assert!(o.status.success(), "-m {bad}: {}", err(&o));
+        assert_eq!(err(&o), format!("Unable to parse magnification (-m {bad})\n"));
+        assert_eq!(bbox(&o), bbox(&fig2dev(&["-L", "eps"], FIG)), "-m {bad}");
+    }
+    let o = fig2dev(&["-L", "eps", "-Z", "x", "-m", "2"], FIG);
+    assert!(o.status.success(), "{}", err(&o));
     // Infinity or overflow: fig2dev's message (without a newline), and -Z
     // is dropped, so -m may follow.
     let o = fig2dev(&["-L", "eps", "-Z", "inf", "-m", "2"], FIG);
