@@ -1,9 +1,10 @@
 # Changelog
 
-## Unreleased
+## 0.9.21 — 2026-12-23
 
 - PDF: content streams, CMaps and glyph procedures are compressed at zlib level 1 instead of 6: 0.9.20 made the perf budget's PDF of 20,000 objects 5.6 times slower (43 to 241 ms on an Apple M4); now 75 ms, for 3.4 MB against 2.6 MB at level 6 (10.6 MB uncompressed).
-- Tests: `tests/pic_hostile.rs` builds on Windows without an unused import.
+- Tests on Windows: `tests/pic_hostile.rs` builds without an unused import, and `tk_picture_names_are_quoted` expects the backslashes of Windows paths escaped (Tcl) and doubled (Perl), and the two `tests/output_injection.rs` tests whose picture names Windows refuses (a carriage return, `<`, `>`) run on Unix only. CI runs every test binary even after a failure (`--no-fail-fast`).
+- 0.9.20 was tagged but not published to crates.io (its CI was red); 0.9.21 is the release of its changes.
 
 ## 0.9.20 — 2026-12-23
 
