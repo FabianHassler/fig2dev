@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- PDF: content streams, CMaps and glyph procedures are compressed at zlib level 1 instead of 6: 0.9.20 made the perf budget's PDF of 20,000 objects 5.6 times slower (43 to 241 ms on an Apple M4); now 75 ms, for 3.4 MB against 2.6 MB at level 6 (10.6 MB uncompressed).
+- Tests: `tests/pic_hostile.rs` builds on Windows without an unused import.
+
 ## 0.9.20 — 2026-12-23
 
 - Memory and time caps (FX4; details in `docs/differences.md`; ordinary figures give the same output as before): bitmap exports use one pixel limit for the size, smoothing, copies and encoders, fail with a message instead of aborting when memory is short, and copy the pixels once less (opaque PNG, GIF); paths with an exclusion area (arrowheads) or a fill pattern work on the part of the canvas they touch instead of full-canvas masks; PDF pictures are rendered at most 2^25 pixels large, hard-edged ones once per size (the cache never hit before), and the picture, page, text and ghostscript caches are bounded by bytes with pixmaps shared, not cloned; XPM and SLD refuse images that would make files of hundreds of megabytes, SLD one over its 16-bit coordinates; a picture placed many times is one image object in PDF (JPEGs without a pixel copy), and the XMP packet leaves out U+FFFE and U+FFFF; a PDF page with more than 5 million drawing calls is refused instead of running for ever, PostScript and SVG from PDF pages share the image cap, leave out dashes `setdash` rejects and clamp numbers; dashes finer than 200,000 per stroke are drawn solid; line breaks count toward the 100,000-character text cap (100 million of them took gigabytes); `ellipse_bound` scans only the rows around the analytic extremes of a large ellipse, with C's exact result (100,000 ellipses took 17 minutes); X-spline steps are positive for every precision and `spline_to_bezier` refuses over 100,000 points.
