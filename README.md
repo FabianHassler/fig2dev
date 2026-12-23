@@ -28,7 +28,7 @@ cargo install --locked fig2dev-rs
 Straight from GitHub, a given release:
 
 ```
-cargo install --locked --git https://github.com/FabianHassler/fig2dev --tag v0.9.21 fig2dev-rs
+cargo install --locked --git https://github.com/FabianHassler/fig2dev --tag v0.9.22 fig2dev-rs
 ```
 
 As a library: `fig2dev-rs-lib = "0.9"` (used as `fig2dev::…`; and `figbase = "0.9"` for the shared geometry, fonts and colours) in your `Cargo.toml`.
