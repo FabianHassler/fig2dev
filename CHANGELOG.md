@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- FX8 (the review of 2026-12-23): `-b` with a negative border larger than half the figure is an error in every language (EPS and PDF wrote a page of 1 x 1 point without a word, the bitmaps said "image would be empty"); `docs/differences.md` lists the LaTeX driver's dark brown `.5,.19,0` (C's `.17` is a typo for 48/255).
 - TeX family (FX7, found by the review of 2026-12-23; tests in `util/latex.rs` and `util/texfonts.rs`): a color number of 544 or more closes the `{` group it opened (C left it open: the output did not compile); a text ends at a NUL byte, as C's string does (TeX stopped on the NUL).
 
 ## 0.9.22 — 2026-12-23
