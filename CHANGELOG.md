@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- TeX family (FX7, found by the review of 2026-12-23; tests in `util/latex.rs` and `util/texfonts.rs`): a color number of 544 or more closes the `{` group it opened (C left it open: the output did not compile); a text ends at a NUL byte, as C's string does (TeX stopped on the NUL).
+
 ## 0.9.22 — 2026-12-23
 
 - EPS, PostScript and SVG: the glyphs of typeset (LaTeX) texts are defined once per file and drawn by reference (FX6): a procedure `/RFg<n>` in the prolog, an SVG `<path id="rfglyph<n>">` in one `<defs>` drawn by `<use>`. Each glyph was written out in full every time it appeared, about 6 KB of EPS and 5 KB of SVG per text: 100 integrals give 109 KB of EPS instead of 645 KB, 131 KB of SVG instead of 498 KB, drawn the same (identical pixels at 300 dpi, ghostscript and rsvg). Glyphs are keyed by their outline, so the same glyph from separate TeX runs is shared; a page drawn as an image after all leaves no definitions; the table stops at 100,000 glyphs or 64 MiB (further glyphs are drawn in place). New `GlyphDefs`, `PdfPicture::to_eps_shared` and `to_svg_shared`; `scene::svg::pdf_picture` takes the table.
