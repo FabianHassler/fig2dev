@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Bitmaps: a smoothed bitmap whose smoothing raster (2 or 4 times the size each way) is over the pixel limit is drawn in horizontal bands, each averaged into its rows (`render_sized`): `-S 4` was refused for bitmaps over 12.5 million pixels ("image too large to smooth"), as for the Iraq flag of xfig's library at RustFig's default PNG resolution (4950 x 3825). A band's shifted origin can round an edge pixel's sub-samples the other way (tiny-skia computes in f32): at most a few pixels in a thousand, by at most half a step, no seams (test `bands_give_the_same_picture`).
+
 ## 0.9.23 — 2026-12-24
 
 - FX9: American spelling throughout, as xfig and fig2dev (color, gray, license, center): comments, docs, test names and two reader messages ("bad XPM color", "short color map"). `cargo xtask licenses` (`licences` still works). The GBX driver's warning says "line color" (C: "line colour"). Kept: the X11 color names (`grey`, `dimgrey`, ...: both spellings are input).
