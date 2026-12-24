@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.9.23 — 2026-12-24
 
 - FX9: American spelling throughout, as xfig and fig2dev (color, gray, license, center): comments, docs, test names and two reader messages ("bad XPM color", "short color map"). `cargo xtask licenses` (`licences` still works). The GBX driver's warning says "line color" (C: "line colour"). Kept: the X11 color names (`grey`, `dimgrey`, ...: both spellings are input).
 - FX8 (the review of 2026-12-23): `-b` with a negative border larger than half the figure is an error in every language (EPS and PDF wrote a page of 1 x 1 point without a word, the bitmaps said "image would be empty"); `docs/differences.md` lists the LaTeX driver's dark brown `.5,.19,0` (C's `.17` is a typo for 48/255).
