@@ -1,4 +1,4 @@
-//! Repository checks: `cargo xtask licences`.
+//! Repository checks: `cargo xtask licenses`.
 
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
@@ -31,7 +31,7 @@ fn walk(dir: &Path, out: &mut Vec<PathBuf>) {
 
 /// Every Rust file with code ported from xfig or fig2dev points to
 /// LICENSE-xfig, and LICENSE-xfig lists exactly those files.
-fn licences() -> Result<(), String> {
+fn licenses() -> Result<(), String> {
     let root = root();
     let notice = std::fs::read_to_string(root.join("LICENSE-xfig")).map_err(|e| format!("LICENSE-xfig: {e}"))?;
     let listed: Vec<String> = notice
@@ -73,17 +73,17 @@ fn licences() -> Result<(), String> {
         }
     }
     if errors.is_empty() {
-        println!("licences: ok ({} files derived from xfig and fig2dev)", cited.len());
+        println!("licenses: ok ({} files derived from xfig and fig2dev)", cited.len());
         Ok(())
     } else {
-        Err(format!("licence problems:\n  {}", errors.join("\n  ")))
+        Err(format!("license problems:\n  {}", errors.join("\n  ")))
     }
 }
 
 fn main() -> ExitCode {
     let result = match std::env::args().nth(1).as_deref() {
-        Some("licences") => licences(),
-        _ => Err("usage: cargo xtask licences".into()),
+        Some("licenses" | "licences") => licenses(),
+        _ => Err("usage: cargo xtask licenses".into()),
     };
     match result {
         Ok(()) => ExitCode::SUCCESS,

@@ -8,10 +8,10 @@ It was developed as part of [RustFig](https://github.com/FabianHassler/rustfig),
 
 | Crate | Path | Role |
 |---|---|---|
-| `figbase` | `crates/figbase` | what fig2dev and RustFig share: geometry, X-splines, arrowheads, Fig fonts (tables, metrics, glyph outlines), colours, styles |
+| `figbase` | `crates/figbase` | what fig2dev and RustFig share: geometry, X-splines, arrowheads, Fig fonts (tables, metrics, glyph outlines), colors, styles |
 | `fig2dev-rs-lib` | `crates/fig2dev` | the library (crate `fig2dev` in code): Fig reader (1.3 to 3.2), options, drivers, scene (display list), rasteriser (tiny-skia), fill patterns |
 | `fig2dev-rs` | `apps/fig2dev` | the command line; the binary is called `fig2dev` |
-| `xtask` | `xtask` | `cargo xtask licences` |
+| `xtask` | `xtask` | `cargo xtask licenses` |
 
 The name `fig2dev` belongs to the C program, so the packages are called `fig2dev-rs` (the program, `[[bin]] name = "fig2dev"`) and `fig2dev-rs-lib` (the library, `[lib] name = "fig2dev"`): `cargo install fig2dev-rs` installs `fig2dev`, and `fig2dev-rs-lib = "0.9"` gives the library, used as `fig2dev::…`.
 
@@ -31,7 +31,7 @@ Straight from GitHub, a given release:
 cargo install --locked --git https://github.com/FabianHassler/fig2dev --tag v0.9.22 fig2dev-rs
 ```
 
-As a library: `fig2dev-rs-lib = "0.9"` (used as `fig2dev::…`; and `figbase = "0.9"` for the shared geometry, fonts and colours) in your `Cargo.toml`.
+As a library: `fig2dev-rs-lib = "0.9"` (used as `fig2dev::…`; and `figbase = "0.9"` for the shared geometry, fonts and colors) in your `Cargo.toml`.
 
 Or from a clone:
 
@@ -54,7 +54,7 @@ How this program differs from fig2dev 3.2.9a (C), what it adds, what it does on 
 ```
 cargo build --release          # target/release/fig2dev
 cargo test --workspace
-cargo xtask licences
+cargo xtask licenses
 ```
 
 The fuzz tests (`crates/fig2dev/tests/fuzz.rs`) run longer with `FIG2DEV_FUZZ_SCALE=20` (and another seed with `FIG2DEV_FUZZ_SEED`). The perf budget needs an optimized build: `cargo test --release -p fig2dev-rs-lib --test perf_budget -- --ignored --nocapture`.
@@ -67,6 +67,6 @@ Tests that compare with the C program or its test data skip when these are missi
 - fig2dev's own suite, which needs those sources: `FIG2DEV_SOURCES=... cargo test -p fig2dev-rs --test fig2dev_suite -- --ignored --nocapture` (report in `target/fig2dev-suite.txt`).
 - Tests that call a reference fig2dev look for C fig2dev 3.2.9a at `/opt/homebrew/Cellar/fig2dev/3.2.9a/bin/fig2dev` (Homebrew's Cellar; `/opt/homebrew/bin/fig2dev` may be this port) and skip without it.
 
-## Licence
+## License
 
-Original code: MIT OR Apache-2.0 (`LICENSE-MIT`, `LICENSE-APACHE`). Parts ported from xfig and fig2dev keep the xfig licence (`LICENSE-xfig`, which lists those files); see `NOTICE`.
+Original code: MIT OR Apache-2.0 (`LICENSE-MIT`, `LICENSE-APACHE`). Parts ported from xfig and fig2dev keep the xfig license (`LICENSE-xfig`, which lists those files); see `NOTICE`.

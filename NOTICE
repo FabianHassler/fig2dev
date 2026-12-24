@@ -8,7 +8,7 @@ your option.
 This is a Rust port of fig2dev 3.2.9a, and parts of it are ported from xfig
 and fig2dev (https://mcj.sourceforge.net/). xfig and fig2dev are (c)
 1985-1988 Supoj Sutanthavibul, (c) 1991 Micah Beck, and Brian V. Smith, Paul
-King, Thomas Loimer and other contributors, under the xfig licence (SPDX:
+King, Thomas Loimer and other contributors, under the xfig license (SPDX:
 Xfig), which permits use, modification, sublicensing and redistribution
 provided the copyright and permission notice remain intact. That notice is
 reproduced in LICENSE-xfig, which also lists every file derived from xfig or
@@ -20,7 +20,7 @@ C. Schlick, "X-Splines: A Spline Model Designed for the End User",
 SIGGRAPH '95.
 
 The AutoCAD slide writer (crates/fig2dev/src/scene/sld.rs) is a port of netpbm's
-ppmtoacad (converter/ppm/ppmtoacad.c and autocad.h, including the 256-colour
+ppmtoacad (converter/ppm/ppmtoacad.c and autocad.h, including the 256-color
 table), by John Walker, Autodesk SA, 1991: "Permission to use, copy, modify,
 and distribute this software and its documentation for any purpose and without
 fee is hereby granted, without any conditions or restrictions. This software is
@@ -29,14 +29,14 @@ provided "as is" without express or implied warranty."
 Assets
 ------
 This repository contains no image, icon or font files. Fill patterns and
-colour tables are generated in code.
+color tables are generated in code.
 
 Fonts used at run time
 ----------------------
 - Installed fonts found at run time with `fontdb` (system fonts, TeX Gyre from
   a TeX installation); none is bundled or redistributed.
 - Fallback: Ubuntu Light (Ubuntu Font Licence 1.0) and Hack (MIT/Bitstream
-  Vera licence), bundled inside the `epaint_default_fonts` crate (a
+  Vera license), bundled inside the `epaint_default_fonts` crate (a
   dependency, MIT OR Apache-2.0).
 
 PDF pictures are read with the hayro crates (hayro, hayro-interpret,
@@ -50,5 +50,5 @@ The advance widths of the standard 14 PDF fonts in crates/fig2dev/src/scene/afm.
 (Adobe Core 14 AFM metrics) are taken from hayro-interpret 0.8 (Laurenz Stampfl,
 MIT OR Apache-2.0).
 
-Third-party Rust crates are used under their own licences (MIT, Apache-2.0,
-BSD, Zlib and similar permissive licences); see Cargo.lock.
+Third-party Rust crates are used under their own licenses (MIT, Apache-2.0,
+BSD, Zlib and similar permissive licenses); see Cargo.lock.
