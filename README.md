@@ -4,6 +4,8 @@ A Rust port of [fig2dev](https://mcj.sourceforge.net/) 3.2.9a, the converter tha
 
 It was developed as part of [RustFig](https://github.com/FabianHassler/rustfig), a Rust reimplementation of xfig, which uses it as a library.
 
+**Maintenance only** (since 2026-12-25): fig2dev gets bug fixes on the `0.9` branch (releases v0.9.25 and later), for RustFig 0.9, the line that keeps xfig's Fig 3.2 format. RustFig 1.0 takes the code into its own crates and drops the separate program; new features go there.
+
 ## Contents
 
 | Crate | Path | Role |
